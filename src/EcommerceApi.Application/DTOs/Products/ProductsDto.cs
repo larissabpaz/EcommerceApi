@@ -28,6 +28,7 @@ public record ProductFilterParams(
     string? Category = null,
     decimal? MinPrice = null,
     decimal? MaxPrice = null,
+    bool? InStockOnly = null,
     string? SortBy = "name",
     bool SortDescending = false,
     int PageNumber = 1,

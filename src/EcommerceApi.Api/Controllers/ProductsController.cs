@@ -1,5 +1,6 @@
 using EcommerceApi.Application.DTOs.Products;
 using EcommerceApi.Application.Services;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 
@@ -7,11 +8,18 @@ namespace EcommerceApi.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductsController(ProductService productService) : ControllerBase
+public class ProductsController(
+    ProductService productService,
+    IValidator<CreateProductRequest> createValidator,
+    IValidator<ProductFilterParams> filterValidator) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PagedResult<ProductResponse>>> GetAll([FromQuery] ProductFilterParams filter, CancellationToken ct)
     {
+        var validation = await filterValidator.ValidateAsync(filter, ct);
+        if (!validation.IsValid)
+            return BadRequest(validation.ToDictionary());
+
         var result = await productService.GetAllAsync(filter, ct);
         return Ok(result);
     }
@@ -27,6 +35,10 @@ public class ProductsController(ProductService productService) : ControllerBase
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ProductResponse>> Create([FromBody] CreateProductRequest request, CancellationToken ct)
     {
+        var validation = await createValidator.ValidateAsync(request, ct);
+        if (!validation.IsValid)
+            return BadRequest(validation.ToDictionary());
+
         var created = await productService.CreateAsync(request, ct);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
