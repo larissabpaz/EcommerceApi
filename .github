@@ -1,0 +1,29 @@
+name: .NET 11 Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restaurar dependências NuGet
+        run: dotnet restore
+
+      - name: Compilar solução (Release)
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Executar Testes Unitários (xUnit)
+        run: dotnet test --no-build --configuration Release --verbosity normal
