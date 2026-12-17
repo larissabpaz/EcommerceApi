@@ -5,6 +5,7 @@ using EcommerceApi.Infrastructure.Persistence;
 using EcommerceApi.Infrastructure.Security;
 using EcommerceApi.Infrastructure.RealTime;
 using EcommerceApi.Api.Middlewares;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -52,6 +53,7 @@ builder.Services.AddScoped<IOrderNotificationService, OrderNotificationService>(
 builder.Services.AddSignalR();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddValidatorsFromAssemblyContaining<EcommerceApi.Application.Validators.CreateProductRequestValidator>();
 
 var app = builder.Build();
 
