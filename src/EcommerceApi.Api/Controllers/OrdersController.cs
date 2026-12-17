@@ -3,6 +3,7 @@ using EcommerceApi.Application.DTOs.Orders;
 using EcommerceApi.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace EcommerceApi.Api.Controllers;
 

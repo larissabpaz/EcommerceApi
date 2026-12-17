@@ -6,6 +6,8 @@ using EcommerceApi.Infrastructure.Security;
 using EcommerceApi.Infrastructure.RealTime;
 using EcommerceApi.Api.Middlewares;
 using FluentValidation;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -55,6 +57,27 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddValidatorsFromAssemblyContaining<EcommerceApi.Application.Validators.CreateProductRequestValidator>();
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Política geral: até 60 requisições por minuto por IP
+    options.AddFixedWindowLimiter("fixed", opt =>
+    {
+        opt.Window = TimeSpan.FromMinutes(1);
+        opt.PermitLimit = 60;
+        opt.QueueLimit = 0;
+    });
+
+    // Política rigorosa para Login/Registro: máximo 5 tentativas por minuto
+    options.AddFixedWindowLimiter("auth-policy", opt =>
+    {
+        opt.Window = TimeSpan.FromMinutes(1);
+        opt.PermitLimit = 5;
+        opt.QueueLimit = 0;
+    });
+});
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -70,6 +93,8 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseRateLimiter();
+
 app.MapControllers();
 
 app.MapHub<OrderHub>("/hubs/orders");
@@ -83,3 +108,5 @@ using (var scope = app.Services.CreateScope())
 
 
 app.Run();
+
+public partial class Program { }
