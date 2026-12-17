@@ -1,5 +1,7 @@
 # 🛒 E-Commerce Web API (.NET 11)
 
+![.NET 11 Build & Test](https://github.com)
+
 API RESTful completa para gerenciamento de um E-Commerce, construída com **.NET 11**, **C# 15** e **PostgreSQL 18**, seguindo os princípios de **Clean Architecture**, **Domain-Driven Design (DDD) pragmático** e **SOLID**.
 
 O projeto foi desenhado para demonstrar práticas modernas de desenvolvimento backend, incluindo autenticação segura com JWT + Refresh Tokens rotativos, autenticação em dois fatores (2FA/TOTP), transações atômicas de estoque, notificações em tempo real via SignalR e testes unitários automatizados.
@@ -51,7 +53,7 @@ EcommerceApi/
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/larissabpaz/EcommerceApi.git
    cd EcommerceApi
    ```
 
