@@ -3,11 +3,13 @@ using EcommerceApi.Application.DTOs.Auth;
 using EcommerceApi.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace EcommerceApi.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[EnableRateLimiting("auth-policy")]
 public class AuthController(AuthService authService) : ControllerBase
 {
     [HttpPost("register")]
